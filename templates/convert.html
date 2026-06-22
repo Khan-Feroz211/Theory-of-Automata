@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}NFA→DFA Conversion — DFA/NFA Simulator{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+
+  <!-- LEFT PANEL -->
+  <div class="col-xl-4 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-header fw-semibold d-flex align-items-center gap-2">
+        <span>NFA Definition</span>
+        <span class="badge bg-secondary ms-auto">Step 1</span>
+      </div>
+      <div class="card-body d-flex flex-column gap-2">
+
+        <!-- Preset loader -->
+        <div>
+          <label class="form-label small text-muted mb-1">Load a preset NFA</label>
+          <select id="conv-preset-select" class="form-select form-select-sm">
+            <option value="">-- Load Preset --</option>
+          </select>
+        </div>
+
+        <hr class="my-1">
+
+        <!-- States -->
+        <div>
+          <label for="conv-states" class="form-label small fw-medium mb-1">States</label>
+          <input id="conv-states" type="text" class="form-control form-control-sm"
+                 placeholder="q0, q1, q2, q3">
+        </div>
+
+        <!-- Alphabet -->
+        <div>
+          <label for="conv-alphabet" class="form-label small fw-medium mb-1">
+            Alphabet
+            <span class="text-muted fw-normal">(use <code>eps</code> for ε-transitions)</span>
+          </label>
+          <input id="conv-alphabet" type="text" class="form-control form-control-sm"
+                 placeholder="a, b  or  a, b, eps">
+        </div>
+
+        <!-- Start state -->
+        <div>
+          <label for="conv-start-state" class="form-label small fw-medium mb-1">Start State</label>
+          <input id="conv-start-state" type="text" class="form-control form-control-sm"
+                 placeholder="q0">
+        </div>
+
+        <!-- Accept states -->
+        <div>
+          <label for="conv-accept-states" class="form-label small fw-medium mb-1">Accept State(s)</label>
+          <input id="conv-accept-states" type="text" class="form-control form-control-sm"
+                 placeholder="q3">
+        </div>
+
+        <!-- Build transition table button -->
+        <button id="conv-build-table-btn" class="btn btn-outline-secondary btn-sm mt-1">
+          🔄 Generate Transition Table
+        </button>
+
+        <!-- Transition table -->
+        <div>
+          <label class="form-label small fw-medium mb-1">
+            Transition Table
+            <span class="text-muted fw-normal">(comma-separate multiple targets)</span>
+          </label>
+          <div id="conv-transition-table"></div>
+        </div>
+
+        <hr class="my-1">
+
+        <!-- Error display -->
+        <div id="conv-error"></div>
+
+        <!-- Convert button -->
+        <button id="convert-btn" class="btn btn-primary btn-sm">
+          ⚙️ Convert NFA → DFA
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Test string panel (shown after conversion) -->
+    <div id="conv-test-panel" class="card shadow-sm mt-3 d-none">
+      <div class="card-header fw-semibold d-flex align-items-center gap-2">
+        <span>Test Result DFA</span>
+        <span class="badge bg-success ms-auto">Step 2</span>
+      </div>
+      <div class="card-body d-flex flex-column gap-2">
+        <div class="input-group input-group-sm">
+          <input id="conv-test-input" type="text" class="form-control"
+                 placeholder="Enter string to test…">
+          <button id="conv-test-btn" class="btn btn-success">Test</button>
+        </div>
+        <div id="conv-test-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="col-xl-8 col-lg-7">
+
+    <!-- Side-by-side graphs — taller and labelled -->
+    <div class="row g-2 mb-3">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-header small fw-semibold text-center bg-light">
+            🔵 Original NFA
+          </div>
+          <div class="card-body p-1">
+            <div id="nfa-graph" class="conv-graph-container">
+              <div class="conv-graph-placeholder">Define an NFA and click Convert</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-header small fw-semibold text-center bg-light">
+            🟢 Equivalent DFA
+          </div>
+          <div class="card-body p-1">
+            <div id="dfa-graph" class="conv-graph-container">
+              <div class="conv-graph-placeholder">DFA will appear here</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conversion summary banner -->
+    <div id="conv-summary" class="mb-3"></div>
+
+    <!-- Subset construction table -->
+    <div class="card shadow-sm">
+      <div class="card-header small fw-semibold d-flex align-items-center">
+        Subset Construction Table
+        <span class="text-muted fw-normal ms-2 small">— each row = one DFA state computed from NFA subsets</span>
+      </div>
+      <div class="card-body p-2">
+        <div id="subset-table"></div>
+        <div id="subset-table-placeholder" class="text-muted small fst-italic p-2">
+          The subset construction steps will appear here after conversion.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/graph.js"></script>
+<script src="/static/js/convert.js"></script>
+{% endblock %}

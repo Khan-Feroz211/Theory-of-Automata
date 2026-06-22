@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Simulate — DFA/NFA Simulator{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+
+  <!-- LEFT PANEL -->
+  <div class="col-lg-5">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-semibold">Automaton Definition</div>
+      <div class="card-body d-flex flex-column gap-3">
+
+        <!-- Preset loader -->
+        <div>
+          <label class="form-label small text-muted">Load a preset</label>
+          <select id="preset-select" class="form-select form-select-sm">
+            <option value="">-- Load Preset --</option>
+          </select>
+        </div>
+
+        <!-- States -->
+        <div>
+          <label for="states" class="form-label small fw-medium">States</label>
+          <input id="states" type="text" class="form-control form-control-sm"
+                 placeholder="q0, q1, q2">
+        </div>
+
+        <!-- Alphabet -->
+        <div>
+          <label for="alphabet" class="form-label small fw-medium">Alphabet</label>
+          <input id="alphabet" type="text" class="form-control form-control-sm"
+                 placeholder="0, 1">
+        </div>
+
+        <!-- Start state -->
+        <div>
+          <label for="start-state" class="form-label small fw-medium">Start State</label>
+          <input id="start-state" type="text" class="form-control form-control-sm"
+                 placeholder="q0">
+        </div>
+
+        <!-- Accept states -->
+        <div>
+          <label for="accept-states" class="form-label small fw-medium">Accept State(s)</label>
+          <input id="accept-states" type="text" class="form-control form-control-sm"
+                 placeholder="q2">
+        </div>
+
+        <!-- DFA toggle -->
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="is-dfa" checked>
+          <label class="form-check-label small" for="is-dfa">DFA</label>
+        </div>
+
+        <!-- Build transition table button -->
+        <button id="build-table-btn" class="btn btn-outline-secondary btn-sm">
+          Update Table
+        </button>
+
+        <!-- Transition table -->
+        <div>
+          <label class="form-label small fw-medium">Transition Table</label>
+          <div id="transition-table" class="table-responsive"></div>
+        </div>
+
+        <hr class="my-1">
+
+        <!-- Input string + simulate -->
+        <div>
+          <label for="input-string" class="form-label small fw-medium">Input String</label>
+          <input id="input-string" type="text" class="form-control form-control-sm"
+                 placeholder="e.g. 0101">
+        </div>
+
+        <button id="simulate-btn" class="btn btn-primary btn-sm">Simulate</button>
+
+        <!-- Step controls -->
+        <div class="d-flex gap-2 flex-wrap">
+          <button id="step-btn"  class="btn btn-outline-primary btn-sm" disabled>Next Step</button>
+          <button id="auto-btn"  class="btn btn-outline-success btn-sm" disabled>Auto Play</button>
+          <button id="reset-btn" class="btn btn-outline-danger  btn-sm" disabled>Reset</button>
+        </div>
+
+        <!-- Step info -->
+        <div id="step-info" class="small text-muted fst-italic"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-semibold">Graph</div>
+      <div class="card-body p-2">
+        <div id="graph" style="height:400px; border:1px solid #ccc; border-radius:4px;"></div>
+      </div>
+    </div>
+
+    <!-- Result banner -->
+    <div id="result" class="mb-2"></div>
+
+    <!-- Path display -->
+    <div id="path-display" class="d-flex flex-wrap gap-1"></div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/graph.js"></script>
+<script src="/static/js/simulate.js"></script>
+{% endblock %}

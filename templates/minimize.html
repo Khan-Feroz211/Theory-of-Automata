@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Minimize DFA — DFA/NFA Simulator{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+
+  <!-- LEFT PANEL -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header fw-semibold">DFA Definition</div>
+      <div class="card-body d-flex flex-column gap-3">
+
+        <!-- Preset loader -->
+        <div>
+          <label class="form-label small text-muted mb-1">Load a preset DFA</label>
+          <select id="min-preset-select" class="form-select form-select-sm">
+            <option value="">-- Load Preset --</option>
+          </select>
+        </div>
+
+        <hr class="my-1">
+
+        <!-- States -->
+        <div>
+          <label for="min-states" class="form-label small fw-medium">States</label>
+          <input id="min-states" type="text" class="form-control form-control-sm"
+                 placeholder="q0, q1, q2">
+        </div>
+
+        <!-- Alphabet -->
+        <div>
+          <label for="min-alphabet" class="form-label small fw-medium">Alphabet</label>
+          <input id="min-alphabet" type="text" class="form-control form-control-sm"
+                 placeholder="0, 1">
+        </div>
+
+        <!-- Start state -->
+        <div>
+          <label for="min-start-state" class="form-label small fw-medium">Start State</label>
+          <input id="min-start-state" type="text" class="form-control form-control-sm"
+                 placeholder="q0">
+        </div>
+
+        <!-- Accept states -->
+        <div>
+          <label for="min-accept-states" class="form-label small fw-medium">Accept State(s)</label>
+          <input id="min-accept-states" type="text" class="form-control form-control-sm"
+                 placeholder="q2">
+        </div>
+
+        <!-- DFA note — always DFA on this page, no checkbox needed -->
+
+        <!-- Build transition table button -->
+        <button id="min-build-table-btn" class="btn btn-outline-secondary btn-sm">
+          🔄 Generate Transition Table
+        </button>
+
+        <!-- Transition table -->
+        <div>
+          <label class="form-label small fw-medium">Transition Table</label>
+          <div id="min-transition-table" class="table-responsive"></div>
+        </div>
+
+        <hr class="my-1">
+
+        <!-- Error display -->
+        <div id="min-error"></div>
+
+        <!-- Minimize button -->
+        <button id="minimize-btn" class="btn btn-primary btn-sm">⚙️ Minimize DFA</button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="col-lg-8">
+
+    <!-- Side-by-side graphs -->
+    <div class="row g-2 mb-3">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-header small fw-semibold text-center">Original DFA</div>
+          <div class="card-body p-1">
+            <div id="orig-graph" style="height:350px; border:1px solid #ccc; border-radius:4px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-header small fw-semibold text-center">Minimized DFA</div>
+          <div class="card-body p-1">
+            <div id="min-graph" style="height:350px; border:1px solid #ccc; border-radius:4px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result banner -->
+    <div id="min-result-banner" class="mb-2"></div>
+
+    <!-- Distinguishability table -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-header small fw-semibold">Distinguishability Table</div>
+      <div class="card-body p-2">
+        <div id="dist-table" class="table-responsive"></div>
+      </div>
+    </div>
+
+    <!-- Equivalence classes -->
+    <div class="card shadow-sm">
+      <div class="card-header small fw-semibold">Equivalence Classes</div>
+      <div class="card-body p-2">
+        <div id="equiv-classes"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/graph.js"></script>
+<script src="/static/js/minimize.js"></script>
+{% endblock %}

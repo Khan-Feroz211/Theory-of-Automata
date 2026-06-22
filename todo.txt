@@ -1,0 +1,77 @@
+📋 Comprehensive Development Prompt (Master Plan)
+Vision
+Transform the current DFA/NFA Visual Simulator into a full‑stack, AI‑augmented educational platform that supports:
+
+Multi‑user accounts & sharing
+
+AI‑powered explanations and tutoring
+
+Video simulation generation (downloadable animations)
+
+Curated learning resources (videos, articles, interactive tutorials)
+
+Gamified practice and auto‑grading
+
+Open‑source readiness with clear documentation and containerisation
+
+All new features must integrate seamlessly with the existing algorithmic core (automata.py, algorithms.py, regex_parser.py) and preserve the original simulation and conversion capabilities.
+
+Phase 1: Full‑Stack Foundation (Weeks 1–4)
+Goal: Add user management, persistence, and a modern frontend.
+
+Task	Details	Tech Stack
+1. Database & Models	Create PostgreSQL database. Define models: User, SavedAutomaton, SimulationHistory, ConversionHistory, MinimizationHistory, RegexHistory.	SQLAlchemy, Flask‑Migrate, PostgreSQL
+2. Authentication	Implement sign‑up, login, logout, session management. Support social login (optional).	Flask‑Login, OAuth (Google/GitHub)
+3. Frontend Migration	Rewrite the UI in React (or Vue) with a component‑based architecture. Keep vis.js for graph rendering.	React, Vite, vis.js, Material‑UI (or Tailwind)
+4. REST API Extensions	Add endpoints: POST /api/automata, GET /api/automata, DELETE /api/automata/<id>, POST /api/simulate/save, GET /api/shared/<uuid>.	Flask, marshmallow for serialisation
+5. Sharing	Generate a public UUID for any saved automaton; serve a read‑only view via a public route.	UUID, Flask routes
+6. Migration	Port existing pages (Simulate, Convert, Minimize, Regex) to React components, using the same API endpoints.	React Router
+Deliverables: A working multi‑user application where users can create, save, and share automata; simulation histories are stored per user.
+
+Phase 2: AI Integration (Weeks 5–8)
+Goal: Add on‑demand natural‑language explanations and a Q&A chatbot.
+
+Task	Details	Tech Stack
+1. LLM Gateway	Create a service that abstracts LLM calls (OpenAI, Anthropic, or local Ollama). Use environment variables for keys.	requests, openai (or ollama)
+2. Explanation Endpoint	POST /api/explain – accepts automaton + input string, runs simulation, builds a prompt (include automaton structure, steps, and result), returns a human‑readable paragraph.	Prompt engineering + LLM
+3. Chatbot Endpoint	POST /api/chat – accepts a user question and the current automaton context (if any). Uses RAG: retrieve relevant textbook snippets (pre‑embedded) and feed to LLM with context.	FAISS (or Chroma) for vector search, pre‑chunked course material
+4. UI Integration	Add an “Explain” button next to simulation results that calls the explanation endpoint and displays the text. Add a floating chatbot widget on all pages.	React components, WebSocket optional
+5. Caching	Cache frequent explanations (e.g., for common automata and strings) to reduce cost and latency.	Redis
+Deliverables: Students can get plain‑English explanations of any simulation and ask conceptual questions; the chatbot can reference the current automaton.
+
+Phase 3: Video Simulation Generation (Weeks 9–12)
+Goal: Generate and download animated videos of automaton execution and Thompson’s construction.
+
+Task	Details	Tech Stack
+1. Manim Integration	Set up Manim (community edition) in a Docker container to avoid system dependencies. Create a Python module video_generator.py that accepts an automaton, simulation steps, and input string, and produces a Manim scene.	Manim, Docker, FFmpeg
+2. Background Task Queue	Use Celery with Redis to handle video generation asynchronously. The API returns a task ID; frontend polls for status.	Celery, Redis
+3. Video API	POST /api/video – initiates generation; GET /api/video/<task_id> – returns status and download URL. Store generated MP4 files in cloud storage (S3 or local with cleanup).	Flask, Celery, boto3 (optional)
+4. Thompson’s Construction Animation	Create a separate endpoint for constructing the NFA piece‑by‑piece, showing each operator application.	Manim scenes with incremental building
+5. UI Controls	Add a “Generate Video” button next to simulation controls; show a progress bar; provide a download link upon completion.	React, progress polling
+6. Caching	Cache generated videos for identical (automaton, input) pairs to avoid redundant computation.	Redis or filesystem hash
+Deliverables: Users can download MP4 animations of any automaton simulation or regex construction, suitable for assignments or revision.
+
+Phase 4: Educational & Gamification Features (Weeks 13–16)
+Goal: Make learning interactive and self‑paced with practice problems, quizzes, and curated resources.
+
+Task	Details	Tech Stack
+1. Practice Mode	Generate random language descriptions (e.g., “All strings over {0,1} with exactly two 1s”). User constructs a DFA/NFA; system checks equivalence with a hidden automaton.	Problem generator, DFA equivalence checking (subset construction + complement)
+2. Auto‑Grading	Compare user’s automaton with the expected one using language equivalence (DFA/NFA). Return pass/fail with feedback.	algorithms.py extended with are_equivalent()
+3. Interactive Tutorials	Create a series of step‑by‑step lessons (e.g., “How to build a DFA”). Each lesson embeds a mini‑editor and guided tasks.	Markdown + React, with embedded automaton forms
+4. Resource Library	Curate a list of YouTube videos, Wikipedia articles, and course notes, tagged by topic (simulation, conversion, minimization, regex). Display as a sidebar or dedicated page.	Static JSON or database of resources
+5. Leaderboard & Achievements	(Optional) Track progress, completion times, and accuracy; display rankings for public problems.	Gamification badges, simple scoring
+6. Dark Mode & Accessibility	Add theme toggle; ensure WCAG 2.1 AA compliance for color contrast and keyboard navigation.	CSS variables, ARIA attributes
+Deliverables: A comprehensive learning environment where students can practice, receive instant feedback, and access external materials.
+
+Phase 5: Open‑Source Readiness & Polish (Ongoing)
+Goal: Prepare the project for community contribution and production deployment.
+
+Task	Details
+1. Documentation	Write a detailed README, API reference, developer setup guide, and contribution guidelines. Use MkDocs or Sphinx.
+2. Containerisation	Provide Dockerfiles for Flask, React (static build), PostgreSQL, Redis, and Manim. Use docker‑compose for one‑command startup.
+3. CI/CD	Set up GitHub Actions: run tests on PR, build Docker images, push to Docker Hub.
+4. Testing	Expand unit and property tests to cover new modules; mock external APIs (LLM, video generation).
+5. Licensing	Choose MIT or Apache‑2.0 to encourage academic use.
+6. Demo Deployment	Deploy a live demo (e.g., on Heroku or AWS) for easy evaluation.
+7. Community Engagement	Create a Slack/Discord channel, issue templates, and a project board.
+Deliverables: A production‑ready, well‑documented open‑source project that can be forked and extended by others.

@@ -1,0 +1,256 @@
+/* ============================================================
+   DFA/NFA Visual Simulator — Stylesheet
+   ============================================================ */
+
+/* ----- Base ----- */
+body {
+  background-color: #f8f9fa;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.navbar-brand {
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+/* ----- Two-panel layout ----- */
+.sim-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .sim-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Form panel ----- */
+.form-panel {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.form-panel label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #495057;
+  margin-bottom: 2px;
+}
+
+/* ----- Graph panel ----- */
+.graph-panel {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* ----- Graph containers ----- */
+.graph-container {
+  height: 420px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+.graph-container-sm {
+  height: 340px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+/* ----- Result banner ----- */
+.result-accepted {
+  background-color: #d1e7dd;
+  color: #0a3622;
+  border: 1px solid #a3cfbb;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+.result-rejected {
+  background-color: #f8d7da;
+  color: #58151c;
+  border: 1px solid #f1aeb5;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+/* ----- Path badges ----- */
+.path-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 0.5rem;
+}
+
+.path-badge {
+  background: #e9ecef;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.path-badge.active {
+  background: #ffcc00;
+  border-color: #ff9900;
+  font-weight: bold;
+}
+
+/* ----- Step info bar ----- */
+.step-info {
+  background: #e8f4fd;
+  border: 1px solid #bee5fd;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+  min-height: 2.2rem;
+  margin: 0.5rem 0;
+}
+
+/* ----- Transition table editor ----- */
+.transition-table-wrapper {
+  overflow-x: auto;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 0.5rem;
+}
+
+.transition-table-wrapper table {
+  font-size: 0.82rem;
+  border-collapse: collapse;
+}
+
+.transition-table-wrapper th,
+.transition-table-wrapper td {
+  border: 1px solid #dee2e6;
+  padding: 3px 6px;
+  text-align: center;
+}
+
+.transition-table-wrapper th {
+  background: #e9ecef;
+  font-weight: 600;
+}
+
+.transition-table-wrapper input {
+  width: 60px;
+  border: none;
+  outline: none;
+  text-align: center;
+  background: transparent;
+  font-family: monospace;
+}
+
+/* ----- Algorithm output tables ----- */
+.algo-table {
+  font-size: 0.82rem;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.algo-table th {
+  background: #343a40;
+  color: #ffffff;
+  padding: 5px 8px;
+}
+
+.algo-table td {
+  padding: 4px 8px;
+  border: 1px solid #dee2e6;
+}
+
+.algo-table tr:nth-child(even) td {
+  background: #f8f9fa;
+}
+
+/* ----- Distinguishability table ----- */
+.dist-table td.marked { background: #f8d7da; color: #58151c; font-weight: bold; }
+.dist-table td.unmarked { background: #d1e7dd; color: #0a3622; }
+
+/* ----- Equivalence classes ----- */
+.equiv-badge {
+  display: inline-block;
+  background: #cfe2ff;
+  border: 1px solid #9ec5fe;
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin: 2px;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+/* ----- Regex operator reference ----- */
+.op-reference {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.82rem;
+  font-family: monospace;
+  margin-bottom: 0.75rem;
+}
+
+/* ----- Step controls ----- */
+.step-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ----- Error messages ----- */
+.error-msg {
+  color: #dc3545;
+  font-size: 0.82rem;
+  margin-top: 3px;
+}
+
+/* ----- NFA→DFA Convert page ----- */
+.conv-graph-container {
+  height: 380px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background: #fafafa;
+  position: relative;
+}
+
+.conv-graph-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #adb5bd;
+  font-size: 0.85rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Subset construction table */
+.conv-subset-table th {
+  white-space: nowrap;
+}
+
+.conv-subset-table td.font-monospace {
+  font-size: 0.82rem;
+}
+
+/* Alert compact variant */
+.alert-sm {
+  font-size: 0.85rem;
+}
