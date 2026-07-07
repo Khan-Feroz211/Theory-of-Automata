@@ -1,6 +1,4 @@
-"""
-api/index.py — Vercel serverless entrypoint for the DFA/NFA Study Tool.
-"""
+"""Vercel serverless entrypoint for the DFA/NFA Study Tool."""
 import os
 import sys
 
@@ -8,12 +6,22 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 
 from flask import Flask, request, jsonify, render_template
+from flask_wtf.csrf import CSRFProtect
 
 from automata import automaton_to_dict, automaton_from_dict
 from algorithms import nfa_to_dfa, nfa_simulate, dfa_simulate, minimize_dfa
 from validator import validate_automaton, validate_simulation_input
 from presets import get_preset, list_presets
 from regex_parser import regex_to_nfa
+from storage import (
+    delete_saved_automaton,
+    get_saved_automaton,
+    get_saved_automaton_by_public_id,
+    list_saved_automata,
+    save_automaton,
+)
+
+INTERNAL_ERROR_MESSAGE = "Internal error. Please try again."
 
 # Vercel serves static from public/, templates from templates/
 _root = os.path.dirname(os.path.dirname(__file__))
@@ -23,34 +31,36 @@ app = Flask(
     static_folder=os.path.join(_root, "public", "static"),
     static_url_path="/static",
 )
+app.config.setdefault("WTF_CSRF_ENABLED", True)
+csrf = CSRFProtect(app)
 
 # ── Page routes ──────────────────────────────────────────────────────────────
 
-@app.route("/")
+@app.route("/", methods=["GET"])
 def home():
     return render_template("home.html")
 
-@app.route("/learn/<topic>")
+@app.route("/learn/<topic>", methods=["GET"])
 def learn(topic):
     return render_template(f"learn/{topic}.html")
 
-@app.route("/simulate")
+@app.route("/simulate", methods=["GET"])
 def simulate():
     return render_template("simulate.html")
 
-@app.route("/convert")
+@app.route("/convert", methods=["GET"])
 def convert():
     return render_template("convert.html")
 
-@app.route("/minimize")
+@app.route("/minimize", methods=["GET"])
 def minimize():
     return render_template("minimize.html")
 
-@app.route("/regex")
+@app.route("/regex", methods=["GET"])
 def regex():
     return render_template("regex.html")
 
-@app.route("/quiz")
+@app.route("/quiz", methods=["GET"])
 def quiz():
     return render_template("quiz.html")
 
@@ -80,7 +90,7 @@ def api_simulate():
 
         return jsonify({"accepted": result.accepted, "path": result.path, "steps": result.steps})
     except Exception:
-        return jsonify({"error": "Internal error. Please try again."})
+        return jsonify({"error": INTERNAL_ERROR_MESSAGE})
 
 
 @app.route("/api/convert/nfa-to-dfa", methods=["POST"])
@@ -97,7 +107,7 @@ def api_convert_nfa_to_dfa():
         result = nfa_to_dfa(automaton)
         return jsonify({"dfa": automaton_to_dict(result.dfa), "table": result.table})
     except Exception:
-        return jsonify({"error": "Internal error. Please try again."})
+        return jsonify({"error": INTERNAL_ERROR_MESSAGE})
 
 
 @app.route("/api/minimize", methods=["POST"])
@@ -123,11 +133,11 @@ def api_minimize():
         return jsonify({
             "minimized_dfa": automaton_to_dict(result.minimized_dfa),
             "table": table_json,
-            "equivalence_classes": [sorted(list(cls)) for cls in result.equivalence_classes],
+            "equivalence_classes": [sorted(cls) for cls in result.equivalence_classes],
             "already_minimal": result.already_minimal,
         })
     except Exception:
-        return jsonify({"error": "Internal error. Please try again."})
+        return jsonify({"error": INTERNAL_ERROR_MESSAGE})
 
 
 @app.route("/api/regex-to-nfa", methods=["POST"])
@@ -140,7 +150,7 @@ def api_regex_to_nfa():
             return jsonify({"error": result.error})
         return jsonify({"nfa": automaton_to_dict(result.nfa)})
     except Exception:
-        return jsonify({"error": "Internal error. Please try again."})
+        return jsonify({"error": INTERNAL_ERROR_MESSAGE})
 
 
 @app.route("/api/presets", methods=["GET"])
@@ -156,6 +166,48 @@ def api_preset_by_id(preset_id):
     return jsonify(automaton_dict)
 
 
+@app.route("/api/automata", methods=["GET"])
+def api_list_automata():
+    return jsonify({"automata": list_saved_automata()})
+
+
+@app.route("/api/automata", methods=["POST"])
+def api_save_automaton():
+    body = request.get_json(force=True)
+    name = body.get("name", "Untitled Automaton")
+    automaton_dict = body.get("automaton", {})
+
+    errors = validate_automaton(automaton_dict)
+    if errors:
+        return jsonify({"error": "; ".join(errors)})
+
+    saved = save_automaton(name, automaton_dict)
+    return jsonify(saved), 201
+
+
+@app.route("/api/automata/<record_id>", methods=["GET"])
+def api_get_automaton(record_id):
+    record = get_saved_automaton(record_id)
+    if record is None:
+        return jsonify({"error": "Saved automaton not found"}), 404
+    return jsonify(record)
+
+
+@app.route("/api/automata/<record_id>", methods=["DELETE"])
+def api_delete_automaton(record_id):
+    if not delete_saved_automaton(record_id):
+        return jsonify({"error": "Saved automaton not found"}), 404
+    return jsonify({"deleted": True})
+
+
+@app.route("/api/shared/<public_id>", methods=["GET"])
+def api_shared_automaton(public_id):
+    record = get_saved_automaton_by_public_id(public_id)
+    if record is None:
+        return jsonify({"error": "Shared automaton not found"}), 404
+    return jsonify(record)
+
+
 @app.errorhandler(400)
 def bad_request(e):
     return jsonify({"message": "Bad request"}), 400
@@ -166,4 +218,4 @@ def not_found(e):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
