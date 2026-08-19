@@ -2,109 +2,119 @@
 {% block title %}Simulate — DFA/NFA Simulator{% endblock %}
 
 {% block content %}
-<div class="row g-3">
+  <!-- LEFT PANEL: Controls -->
+  <div class="left-panel">
+    <h2 style="color: #FFFFFF; font-size: 1.25rem; margin: 0 0 1.5rem 0;">Simulate</h2>
 
-  <!-- LEFT PANEL -->
-  <div class="col-lg-5">
-    <div class="card shadow-sm h-100">
-      <div class="card-header fw-semibold">Automaton Definition</div>
-      <div class="card-body d-flex flex-column gap-3">
+    <!-- SECTION: Load Preset -->
+    <div class="form-section-title">Load Preset</div>
+    <div class="form-group">
+      <select id="preset-select" class="form-select">
+        <option value="">— Select a preset —</option>
+      </select>
+      <small style="color: #94A3B8; margin-top: 0.5rem; display: block;">Quick-load example automata</small>
+    </div>
 
-        <!-- Preset loader -->
-        <div>
-          <label class="form-label small text-muted">Load a preset</label>
-          <select id="preset-select" class="form-select form-select-sm">
-            <option value="">-- Load Preset --</option>
-          </select>
-        </div>
+    <!-- SECTION: Automaton Definition -->
+    <div class="form-section-title">Definition</div>
 
-        <!-- States -->
-        <div>
-          <label for="states" class="form-label small fw-medium">States</label>
-          <input id="states" type="text" class="form-control form-control-sm"
-                 placeholder="q0, q1, q2">
-        </div>
+    <!-- States -->
+    <div class="form-group">
+      <label for="states">States</label>
+      <input id="states" type="text" class="form-control"
+             placeholder="q0, q1, q2">
+    </div>
 
-        <!-- Alphabet -->
-        <div>
-          <label for="alphabet" class="form-label small fw-medium">Alphabet</label>
-          <input id="alphabet" type="text" class="form-control form-control-sm"
-                 placeholder="0, 1">
-        </div>
+    <!-- Alphabet -->
+    <div class="form-group">
+      <label for="alphabet">Alphabet</label>
+      <input id="alphabet" type="text" class="form-control"
+             placeholder="0, 1">
+    </div>
 
-        <!-- Start state -->
-        <div>
-          <label for="start-state" class="form-label small fw-medium">Start State</label>
-          <input id="start-state" type="text" class="form-control form-control-sm"
-                 placeholder="q0">
-        </div>
+    <!-- Start State -->
+    <div class="form-group">
+      <label for="start-state">Start State</label>
+      <input id="start-state" type="text" class="form-control"
+             placeholder="q0">
+    </div>
 
-        <!-- Accept states -->
-        <div>
-          <label for="accept-states" class="form-label small fw-medium">Accept State(s)</label>
-          <input id="accept-states" type="text" class="form-control form-control-sm"
-                 placeholder="q2">
-        </div>
+    <!-- Accept States -->
+    <div class="form-group">
+      <label for="accept-states">Accept State(s)</label>
+      <input id="accept-states" type="text" class="form-control"
+             placeholder="q2">
+    </div>
 
-        <!-- DFA toggle -->
-        <div class="form-check">
-          <input class="form-check-input" type="checkbox" id="is-dfa" checked>
-          <label class="form-check-label small" for="is-dfa">DFA</label>
-        </div>
+    <!-- DFA Toggle -->
+    <div class="form-group">
+      <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0; cursor: pointer;">
+        <input type="checkbox" id="is-dfa" checked class="form-check-input" style="margin: 0;">
+        <span>This is a DFA</span>
+      </label>
+      <small style="color: #94A3B8;">Uncheck for NFA mode</small>
+    </div>
 
-        <!-- Build transition table button -->
-        <button id="build-table-btn" class="btn btn-outline-secondary btn-sm">
-          Update Table
-        </button>
+    <!-- Update Transition Table -->
+    <div class="form-group">
+      <button id="build-table-btn" class="btn btn-secondary">Update Table</button>
+    </div>
 
-        <!-- Transition table -->
-        <div>
-          <label class="form-label small fw-medium">Transition Table</label>
-          <div id="transition-table" class="table-responsive"></div>
-        </div>
+    <!-- Transition Table -->
+    <div class="form-group">
+      <label style="color: #E2E8F0; font-weight: 600; display: block; margin-bottom: 0.5rem;">Transitions</label>
+      <div id="transition-table" class="transition-table-wrapper"></div>
+    </div>
 
-        <hr class="my-1">
+    <!-- SECTION: Simulation -->
+    <div class="form-section-title">Input & Simulation</div>
 
-        <!-- Input string + simulate -->
-        <div>
-          <label for="input-string" class="form-label small fw-medium">Input String</label>
-          <input id="input-string" type="text" class="form-control form-control-sm"
-                 placeholder="e.g. 0101">
-        </div>
+    <!-- Input String -->
+    <div class="form-group">
+      <label for="input-string">Input String</label>
+      <input id="input-string" type="text" class="form-control"
+             placeholder="e.g., 0101">
+    </div>
 
-        <button id="simulate-btn" class="btn btn-primary btn-sm">Simulate</button>
+    <!-- Simulate Button -->
+    <div class="form-group">
+      <button id="simulate-btn" class="btn btn-primary" style="width: 100%;">
+        ▶ Simulate
+      </button>
+    </div>
 
-        <!-- Step controls -->
-        <div class="d-flex gap-2 flex-wrap">
-          <button id="step-btn"  class="btn btn-outline-primary btn-sm" disabled>Next Step</button>
-          <button id="auto-btn"  class="btn btn-outline-success btn-sm" disabled>Auto Play</button>
-          <button id="reset-btn" class="btn btn-outline-danger  btn-sm" disabled>Reset</button>
-        </div>
+    <!-- Step Controls -->
+    <div class="step-controls">
+      <button id="step-btn"  class="btn btn-secondary btn-sm" disabled title="Step through the simulation">Next</button>
+      <button id="auto-btn"  class="btn btn-secondary btn-sm" disabled title="Automatically play through all steps">Auto</button>
+      <button id="reset-btn" class="btn btn-secondary btn-sm" disabled title="Reset the simulation">Reset</button>
+    </div>
 
-        <!-- Step info -->
-        <div id="step-info" class="small text-muted fst-italic"></div>
+    <!-- Step Info -->
+    <div id="step-info" class="step-info" style="display: none;">
+      <span id="step-info-text"></span>
+    </div>
 
+  </div>
+
+  <!-- RIGHT PANEL: Visualization -->
+  <div class="right-panel">
+    <div>
+      <h2 style="font-size: 1.25rem; margin: 0 0 1.5rem 0; color: var(--slate-950);">Automaton Graph</h2>
+      
+      <!-- Graph Container -->
+      <div id="graph" class="graph-container"></div>
+
+      <!-- Result Banner -->
+      <div id="result" style="display: none;"></div>
+
+      <!-- Path Display -->
+      <div id="path-display-container" style="display: none; margin-top: 1.5rem;">
+        <p style="font-size: 0.875rem; font-weight: 600; color: var(--slate-700); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Execution Path</p>
+        <div id="path-display" class="path-display"></div>
       </div>
     </div>
   </div>
-
-  <!-- RIGHT PANEL -->
-  <div class="col-lg-7">
-    <div class="card shadow-sm mb-3">
-      <div class="card-header fw-semibold">Graph</div>
-      <div class="card-body p-2">
-        <div id="graph" style="height:400px; border:1px solid #ccc; border-radius:4px;"></div>
-      </div>
-    </div>
-
-    <!-- Result banner -->
-    <div id="result" class="mb-2"></div>
-
-    <!-- Path display -->
-    <div id="path-display" class="d-flex flex-wrap gap-1"></div>
-  </div>
-
-</div>
 {% endblock %}
 
 {% block scripts %}

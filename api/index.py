@@ -23,12 +23,17 @@ from storage import (
 
 INTERNAL_ERROR_MESSAGE = "Internal error. Please try again."
 
-# Vercel serves static from public/, templates from templates/
+# Get root directory (project root)
 _root = os.path.dirname(os.path.dirname(__file__))
+
+# For local development: use standard paths
+# For Vercel: static_folder will be public/static
+_static_folder = os.path.join(_root, "public", "static") if os.path.exists(os.path.join(_root, "public")) else os.path.join(_root, "static")
+
 app = Flask(
     __name__,
     template_folder=os.path.join(_root, "templates"),
-    static_folder=os.path.join(_root, "public", "static"),
+    static_folder=_static_folder,
     static_url_path="/static",
 )
 app.config.setdefault("WTF_CSRF_ENABLED", True)

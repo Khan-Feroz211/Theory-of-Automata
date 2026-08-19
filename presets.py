@@ -109,11 +109,31 @@ PRESETS: dict[str, Automaton] = {
 }
 
 PRESET_META: list[dict] = [
-    {"id": "ends_01",         "name": "DFA: Strings ending in '01'"},
-    {"id": "ends_ab_ba",      "name": "NFA: Strings ending in 'ab' or 'ba'"},
-    {"id": "even_zeros_ones", "name": "DFA: Even number of 0s and 1s"},
-    {"id": "abb_nfa",         "name": "NFA: (a|b)*abb"},
-    {"id": "minimizable",     "name": "DFA: Minimization demo (5→3 states)"},
+    {
+        "id": "ends_01",
+        "name": "DFA: Strings ending in '01'",
+        "description": "Deterministic Finite Automaton over {0,1} that accepts strings ending with '01'. Uses 3 states to track partial matches.",
+    },
+    {
+        "id": "ends_ab_ba",
+        "name": "NFA: Strings ending in 'ab' or 'ba'",
+        "description": "Nondeterministic Finite Automaton over {a,b} that accepts strings ending with either 'ab' or 'ba'. Demonstrates nondeterminism and epsilon-transitions.",
+    },
+    {
+        "id": "even_zeros_ones",
+        "name": "DFA: Even number of 0s and 1s",
+        "description": "Deterministic Finite Automaton over {0,1} that accepts strings with an even count of both 0s AND 1s. Uses 4 states to track parity.",
+    },
+    {
+        "id": "abb_nfa",
+        "name": "NFA: (a|b)*abb",
+        "description": "Nondeterministic Finite Automaton over {a,b} that accepts strings matching the regex (a|b)*abb. Demonstrates pattern matching without epsilon-transitions.",
+    },
+    {
+        "id": "minimizable",
+        "name": "DFA: Minimization demo (5→3 states)",
+        "description": "Deterministic Finite Automaton with 5 redundant states that can be minimized to 3 equivalent states. Perfect for demonstrating the table-filling minimization algorithm.",
+    },
 ]
 
 

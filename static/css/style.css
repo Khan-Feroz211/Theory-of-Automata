@@ -1,152 +1,355 @@
 /* ============================================================
-   DFA/NFA Visual Simulator — Stylesheet
+   DFA/NFA Visual Simulator — Premium Laboratory Design
+   Design Philosophy: Rigorous, Mathematical, Tactile
    ============================================================ */
 
-/* ----- Base ----- */
+/* ----- CSS Variables ----- */
+:root {
+  /* Primary Palette */
+  --slate-950: #0F172A;
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-700: #334155;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  
+  /* Accent Colors */
+  --teal-600: #0D9488;
+  --teal-500: #14B8A6;
+  --emerald-600: #059669;
+  --amber-500: #D97706;
+  
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
+  
+  /* Spacing (8px grid) */
+  --sp-2: 4px;
+  --sp-4: 8px;
+  --sp-6: 12px;
+  --sp-8: 16px;
+  --sp-10: 20px;
+  --sp-12: 24px;
+  --sp-16: 32px;
+  --sp-20: 40px;
+}
+
+/* ----- Base Reset ----- */
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background-color: #f8f9fa;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  background-color: #FFFFFF;
+  font-family: var(--font-family);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--slate-950);
+  margin: 0;
+  padding: 0;
+}
+
+/* ----- Typography ----- */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--slate-700);
+  display: block;
+  margin-bottom: var(--sp-4);
+}
+
+/* ----- Navbar (Minimal Floating Pill) ----- */
+.navbar {
+  background: linear-gradient(135deg, var(--slate-950) 0%, var(--slate-900) 100%);
+  border: 1px solid var(--slate-800);
+  padding: var(--sp-8) var(--sp-12);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .navbar-brand {
-  font-size: 1.2rem;
-  letter-spacing: 0.5px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #FFFFFF !important;
 }
 
-/* ----- Two-panel layout ----- */
+.nav-pills {
+  gap: var(--sp-8);
+  display: flex;
+}
+
+.nav-link {
+  color: #94A3B8 !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: var(--sp-4) var(--sp-8) !important;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--teal-500) !important;
+}
+
+.nav-link.active {
+  background: var(--teal-600);
+  color: #FFFFFF !important;
+}
+
+/* ----- Two-Panel Layout (380px sidebar + fluid main) ----- */
 .sim-layout {
   display: grid;
   grid-template-columns: 380px 1fr;
-  gap: 1rem;
-  align-items: start;
+  min-height: calc(100vh - 80px);
+  gap: 0;
+}
+
+.left-panel {
+  background: var(--slate-950);
+  border-right: 1px solid var(--slate-800);
+  overflow-y: auto;
+  padding: var(--sp-12);
+}
+
+.right-panel {
+  background: #FFFFFF;
+  overflow-y: auto;
+  padding: var(--sp-12);
 }
 
 @media (max-width: 900px) {
   .sim-layout {
     grid-template-columns: 1fr;
   }
+  
+  .left-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--slate-800);
+  }
 }
 
-/* ----- Form panel ----- */
-.form-panel {
-  background: #ffffff;
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
-  padding: 1rem;
+/* ----- Form Styling ----- */
+.form-group {
+  margin-bottom: var(--sp-12);
 }
 
-.form-panel label {
-  font-weight: 600;
-  font-size: 0.85rem;
-  color: #495057;
-  margin-bottom: 2px;
-}
-
-/* ----- Graph panel ----- */
-.graph-panel {
-  background: #ffffff;
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
-  padding: 1rem;
-}
-
-/* ----- Graph containers ----- */
-.graph-container {
-  height: 420px;
-  border: 1px solid #dee2e6;
+.form-control, .form-select {
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
   border-radius: 6px;
-  background: #fafafa;
+  padding: var(--sp-6) var(--sp-8);
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+  color: var(--slate-950);
+}
+
+.form-control:focus, .form-select:focus {
+  background: #FFFFFF;
+  border-color: var(--teal-600);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+  outline: none;
+}
+
+.form-check-input {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--slate-300);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.form-check-input:checked {
+  background-color: var(--teal-600);
+  border-color: var(--teal-600);
+}
+
+/* ----- Buttons ----- */
+.btn {
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: var(--sp-6) var(--sp-12);
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--teal-600);
+  color: #FFFFFF;
+  border-color: var(--teal-600);
+}
+
+.btn-primary:hover {
+  background: var(--teal-500);
+  border-color: var(--teal-500);
+}
+
+.btn-secondary {
+  background: var(--slate-200);
+  color: var(--slate-950);
+  border-color: var(--slate-200);
+}
+
+.btn-secondary:hover {
+  background: var(--slate-100);
+}
+
+.btn-sm {
+  padding: var(--sp-4) var(--sp-6);
+  font-size: 0.8125rem;
+}
+
+/* ----- Graph Container ----- */
+.graph-container {
+  width: 100%;
+  height: 500px;
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  background: #FFFFFF;
+  overflow: hidden;
 }
 
 .graph-container-sm {
-  height: 340px;
-  border: 1px solid #dee2e6;
-  border-radius: 6px;
-  background: #fafafa;
+  width: 100%;
+  height: 380px;
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  background: #FFFFFF;
+  overflow: hidden;
 }
 
-/* ----- Result banner ----- */
-.result-accepted {
-  background-color: #d1e7dd;
-  color: #0a3622;
-  border: 1px solid #a3cfbb;
-  border-radius: 6px;
-  padding: 0.75rem 1rem;
-  font-size: 1.1rem;
-  font-weight: 700;
+/* vis.js network customization */
+.vis-network {
+  font-family: var(--font-mono);
+}
+
+/* ----- Result Banner (Accepted/Rejected) ----- */
+.result-banner {
+  margin-top: var(--sp-12);
+  padding: var(--sp-12) var(--sp-16);
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   text-align: center;
-  margin-top: 0.75rem;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-accepted {
+  background: #DCFCE7;
+  color: #166534;
+  border-color: #86EFAC;
 }
 
 .result-rejected {
-  background-color: #f8d7da;
-  color: #58151c;
-  border: 1px solid #f1aeb5;
-  border-radius: 6px;
-  padding: 0.75rem 1rem;
-  font-size: 1.1rem;
-  font-weight: 700;
-  text-align: center;
-  margin-top: 0.75rem;
+  background: #FEE2E2;
+  color: #991B1B;
+  border-color: #FCA5A5;
 }
 
-/* ----- Path badges ----- */
+/* ----- Step Info Bar ----- */
+.step-info {
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  border-radius: 6px;
+  padding: var(--sp-8) var(--sp-10);
+  font-size: 0.875rem;
+  color: var(--slate-700);
+  font-family: var(--font-mono);
+  margin: var(--sp-8) 0;
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+}
+
+/* ----- Path Display ----- */
 .path-display {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 0.5rem;
+  gap: var(--sp-6);
+  margin-top: var(--sp-8);
 }
 
 .path-badge {
-  background: #e9ecef;
-  border: 1px solid #ced4da;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
   border-radius: 4px;
-  padding: 2px 8px;
-  font-family: monospace;
-  font-size: 0.85rem;
+  padding: var(--sp-2) var(--sp-6);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--slate-700);
 }
 
 .path-badge.active {
-  background: #ffcc00;
-  border-color: #ff9900;
-  font-weight: bold;
+  background: var(--amber-500);
+  border-color: var(--amber-500);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
 }
 
-/* ----- Step info bar ----- */
-.step-info {
-  background: #e8f4fd;
-  border: 1px solid #bee5fd;
-  border-radius: 6px;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.9rem;
-  min-height: 2.2rem;
-  margin: 0.5rem 0;
+/* ----- Step Controls ----- */
+.step-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: var(--sp-6);
+  margin-top: var(--sp-8);
 }
 
-/* ----- Transition table editor ----- */
+/* ----- Transition Table Editor ----- */
 .transition-table-wrapper {
   overflow-x: auto;
   max-height: 200px;
   overflow-y: auto;
-  margin-top: 0.5rem;
+  margin-top: var(--sp-6);
+  border: 1px solid var(--slate-200);
+  border-radius: 6px;
 }
 
 .transition-table-wrapper table {
-  font-size: 0.82rem;
+  font-size: 0.75rem;
   border-collapse: collapse;
+  width: 100%;
 }
 
 .transition-table-wrapper th,
 .transition-table-wrapper td {
-  border: 1px solid #dee2e6;
-  padding: 3px 6px;
+  border: 1px solid var(--slate-200);
+  padding: var(--sp-4) var(--sp-6);
   text-align: center;
 }
 
 .transition-table-wrapper th {
-  background: #e9ecef;
+  background: var(--slate-100);
   font-weight: 600;
+  color: var(--slate-700);
 }
 
 .transition-table-wrapper input {
@@ -155,102 +358,238 @@ body {
   outline: none;
   text-align: center;
   background: transparent;
-  font-family: monospace;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
 }
 
-/* ----- Algorithm output tables ----- */
+/* ----- Algorithm Output Tables ----- */
 .algo-table {
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   width: 100%;
-  margin-top: 0.75rem;
+  margin-top: var(--sp-10);
+  border-collapse: collapse;
+  border: 1px solid var(--slate-200);
+  border-radius: 6px;
+  overflow: hidden;
 }
 
 .algo-table th {
-  background: #343a40;
-  color: #ffffff;
-  padding: 5px 8px;
+  background: var(--slate-950);
+  color: #FFFFFF;
+  padding: var(--sp-8) var(--sp-10);
+  font-weight: 600;
 }
 
 .algo-table td {
-  padding: 4px 8px;
-  border: 1px solid #dee2e6;
+  padding: var(--sp-6) var(--sp-8);
+  border-bottom: 1px solid var(--slate-200);
+}
+
+.algo-table tr:last-child td {
+  border-bottom: none;
 }
 
 .algo-table tr:nth-child(even) td {
-  background: #f8f9fa;
+  background: var(--slate-100);
 }
 
-/* ----- Distinguishability table ----- */
-.dist-table td.marked { background: #f8d7da; color: #58151c; font-weight: bold; }
-.dist-table td.unmarked { background: #d1e7dd; color: #0a3622; }
+/* ----- Distinguishability Table ----- */
+.dist-table {
+  margin-top: var(--sp-10);
+}
 
-/* ----- Equivalence classes ----- */
+.dist-table td.marked {
+  background: #FEE2E2;
+  color: #991B1B;
+  font-weight: 600;
+}
+
+.dist-table td.unmarked {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+/* ----- Equivalence Badges ----- */
 .equiv-badge {
   display: inline-block;
-  background: #cfe2ff;
-  border: 1px solid #9ec5fe;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
   border-radius: 4px;
-  padding: 2px 8px;
-  margin: 2px;
-  font-family: monospace;
-  font-size: 0.85rem;
+  padding: var(--sp-2) var(--sp-6);
+  margin: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
-/* ----- Regex operator reference ----- */
+/* ----- Operator Reference ----- */
 .op-reference {
-  background: #fff3cd;
-  border: 1px solid #ffc107;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
   border-radius: 6px;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.82rem;
-  font-family: monospace;
-  margin-bottom: 0.75rem;
+  padding: var(--sp-8) var(--sp-10);
+  font-size: 0.8125rem;
+  font-family: var(--font-mono);
+  margin-bottom: var(--sp-10);
+  color: var(--slate-700);
 }
 
-/* ----- Step controls ----- */
-.step-controls {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-}
-
-/* ----- Error messages ----- */
+/* ----- Error Messages ----- */
 .error-msg {
-  color: #dc3545;
-  font-size: 0.82rem;
-  margin-top: 3px;
+  color: #DC2626;
+  font-size: 0.8125rem;
+  margin-top: var(--sp-4);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
 }
 
-/* ----- NFA→DFA Convert page ----- */
-.conv-graph-container {
-  height: 380px;
-  border: 1px solid #dee2e6;
+.error-msg::before {
+  content: "⚠";
+  font-weight: 600;
+}
+
+/* ----- Success Messages ----- */
+.success-msg {
+  color: var(--emerald-600);
+  font-size: 0.8125rem;
+  margin-top: var(--sp-4);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.success-msg::before {
+  content: "✓";
+  font-weight: 600;
+}
+
+/* ----- Alert/Info Boxes ----- */
+.alert {
+  padding: var(--sp-8) var(--sp-10);
+  border-radius: 6px;
+  border: 1px solid transparent;
+  margin-bottom: var(--sp-8);
+  font-size: 0.875rem;
+}
+
+.alert-info {
+  background: var(--slate-100);
+  border-color: var(--slate-200);
+  color: var(--slate-700);
+}
+
+.alert-warning {
+  background: #FEF3C7;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+
+.alert-danger {
+  background: #FEE2E2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+
+/* ----- Section Headers (in dark left panel) ----- */
+.form-section-title {
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: var(--sp-12);
+  margin-bottom: var(--sp-8);
+  border-bottom: 1px solid var(--slate-800);
+  padding-bottom: var(--sp-6);
+}
+
+.form-section-title:first-child {
+  margin-top: 0;
+}
+
+/* ----- Side Panel Form Styling ----- */
+.left-panel .form-control,
+.left-panel .form-select {
+  background: var(--slate-800);
+  border-color: var(--slate-700);
+  color: #FFFFFF;
+}
+
+.left-panel .form-control::placeholder {
+  color: #94A3B8;
+}
+
+.left-panel .form-control:focus,
+.left-panel .form-select:focus {
+  background: var(--slate-800);
+  border-color: var(--teal-600);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.left-panel label {
+  color: #E2E8F0;
+}
+
+/* ----- Two-Graph Layout (for Convert & Minimize pages) ----- */
+.graph-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-12);
+  margin-top: var(--sp-12);
+}
+
+@media (max-width: 1200px) {
+  .graph-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.graph-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.graph-col-title {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--slate-700);
+  margin-bottom: var(--sp-8);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ----- Scrollable Areas ----- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--slate-300);
   border-radius: 4px;
-  background: #fafafa;
-  position: relative;
 }
 
-.conv-graph-placeholder {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: #adb5bd;
-  font-size: 0.85rem;
-  text-align: center;
-  pointer-events: none;
+::-webkit-scrollbar-thumb:hover {
+  background: var(--slate-400);
 }
 
-/* Subset construction table */
-.conv-subset-table th {
-  white-space: nowrap;
-}
-
-.conv-subset-table td.font-monospace {
-  font-size: 0.82rem;
-}
-
-/* Alert compact variant */
-.alert-sm {
-  font-size: 0.85rem;
+/* ----- Responsive Utilities ----- */
+@media (max-width: 768px) {
+  .left-panel {
+    padding: var(--sp-8);
+  }
+  
+  .right-panel {
+    padding: var(--sp-8);
+  }
+  
+  .graph-container,
+  .graph-container-sm {
+    height: 300px;
+  }
 }

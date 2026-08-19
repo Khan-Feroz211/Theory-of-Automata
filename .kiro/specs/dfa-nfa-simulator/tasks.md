@@ -75,13 +75,13 @@ Implement a Flask web application that provides four automata-theory tools: DFA/
     - `@settings(max_examples=200)`
     - **Validates: Requirements 4.2, 4.3**
 
-- [ ] 7. Checkpoint - run all algorithm tests so far
+- [x] 7. Checkpoint - run all algorithm tests so far
   - Ensure all tests in `tests/test_algorithms.py` and `tests/test_validator.py` pass
   - Run: `pytest tests/test_algorithms.py tests/test_validator.py -v`
   - Ask the user if questions arise before continuing.
 
 - [ ] 8. Implement DFA minimization table-filling algorithm (`algorithms.py`)
-  - [ ] 8.1 Implement `minimize_dfa(dfa: Automaton) -> MinimizationResult` following the table-filling design:
+  - [x] 8.1 Implement `minimize_dfa(dfa: Automaton) -> MinimizationResult` following the table-filling design:
     - Step 1: Initialize `table` as `{(p,q): False}` for all state pairs (p < q lexicographically); mark `True` for all (accept, non-accept) pairs
     - Step 2: Iterate until no changes - unconditionally mark `(p,q)` if any symbol leads to an already-marked pair
     - Step 3: Build equivalence classes from unmarked pairs using union-find; merge states
@@ -104,11 +104,11 @@ Implement a Flask web application that provides four automata-theory tools: DFA/
     - `@settings(max_examples=200)`
     - **Validates: Requirements 5.3, 5.6**
 
-- [ ] 9. Implement Thompson's Construction regex-to-NFA (`regex_parser.py`)
-  - [ ] 9.1 Implement a tokenizer `tokenize(regex: str) -> list` that produces tokens for: literals (single chars), `|`, `*`, `+`, `?`, `(`, `)`, `eps`
-  - [ ] 9.2 Implement a recursive descent parser with functions `parse_expr`, `parse_concat`, `parse_quantified`, `parse_atom` that produce `NFAFragment` objects (dataclass with `start: str`, `accept: str`, `states: set`, `transitions: dict`)
-  - [ ] 9.3 Implement NFA fragment builders: `build_literal(ch)`, `build_concat(a, b)`, `build_union(a, b)`, `build_star(a)` using epsilon-transitions as specified in the design; implement `build_plus(a)` as concat(a, star(a)) and `build_optional(a)` as union(a, epsilon)
-  - [ ] 9.4 Implement `regex_to_nfa(regex: str) -> RegexNFAResult` that tokenizes the regex, parses it, and returns the resulting `Automaton`; return descriptive parse errors for invalid syntax
+- [x] 9. Implement Thompson's Construction regex-to-NFA (`regex_parser.py`)
+  - [x] 9.1 Implement a tokenizer `tokenize(regex: str) -> list` that produces tokens for: literals (single chars), `|`, `*`, `+`, `?`, `(`, `)`, `eps`
+  - [x] 9.2 Implement a recursive descent parser with functions `parse_expr`, `parse_concat`, `parse_quantified`, `parse_atom` that produce `NFAFragment` objects (dataclass with `start: str`, `accept: str`, `states: set`, `transitions: dict`)
+  - [x] 9.3 Implement NFA fragment builders: `build_literal(ch)`, `build_concat(a, b)`, `build_union(a, b)`, `build_star(a)` using epsilon-transitions as specified in the design; implement `build_plus(a)` as concat(a, star(a)) and `build_optional(a)` as union(a, epsilon)
+  - [x] 9.4 Implement `regex_to_nfa(regex: str) -> RegexNFAResult` that tokenizes the regex, parses it, and returns the resulting `Automaton`; return descriptive parse errors for invalid syntax
   - _Requirements: 6.1-6.9_
 
   - [ ]* 9.5 Write property tests for Thompson's construction in `tests/test_regex_parser.py`
@@ -126,7 +126,7 @@ Implement a Flask web application that provides four automata-theory tools: DFA/
     - `@settings(max_examples=200)`
     - **Validates: Requirements 6.2, 4.2, 4.5**
 
-- [ ] 10. Implement Hypothesis custom strategies (`tests/strategies.py`)
+- [x] 10. Implement Hypothesis custom strategies (`tests/strategies.py`)
   - Implement `st_dfa(alphabet=["a","b"], max_states=6)` - generates complete DFAs with random transitions
   - Implement `st_nfa(alphabet=["a","b"], max_states=5)` - generates NFAs with random transitions including some epsilon-transitions
   - Implement `st_simple_regex(max_depth=3)` - generates simple regexes over {a, b} using literals, concat, |, *
